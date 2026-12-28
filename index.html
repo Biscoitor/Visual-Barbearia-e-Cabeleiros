@@ -3,30 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visual Barbearia e Cabeleiros | Trizidela do Vale - MA</title>
+  <title>Visual Barbearia e Cabeleiros — Trizidela do Vale, MA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0c0e;
-      --surface: #141418;
-      --surface-2: #1c1c22;
-      --border: #2a2a33;
-      --gold: #d4a853;
-      --gold-light: #ebcb82;
-      --gold-soft: rgba(212, 168, 83, 0.14);
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --wa: #25d366;
-      --wa-dark: #1da851;
-      --green: #34d399;
-      --amber: #fbbf24;
-      --red: #f87171;
-      --radius: 16px;
+      --ink: #0f0f0e;
+      --ink-soft: #1a1917;
+      --ink-line: rgba(244, 241, 234, 0.14);
+      --paper: #f4f1ea;
+      --paper-2: #eae5da;
+      --paper-line: rgba(15, 15, 14, 0.14);
+      --muted-dark: rgba(244, 241, 234, 0.68);
+      --muted-light: rgba(15, 15, 14, 0.62);
+      --accent: #b22e24;
+      --accent-hover: #c9382d;
+      --wa-green: #169c4d;
+      --wa-green-hover: #138842;
+      --open-dot: #22c55e;
+      --warn-dot: #eab308;
+      --closed-dot: #ef4444;
+
+      --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --max-w: 1180px;
+      --gutter: clamp(20px, 5vw, 48px);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -34,15 +41,17 @@
 
     html {
       scroll-behavior: smooth;
+      background-color: var(--ink);
     }
 
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--paper);
+      line-height: 1.55;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     a {
@@ -50,75 +59,96 @@
       text-decoration: none;
     }
 
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 var(--gutter);
     }
 
-    /* Banner de demonstração */
-    .demo-banner {
-      display: none;
-      background: linear-gradient(90deg, #2a2110, #3a2d13, #2a2110);
-      border-bottom: 1px solid rgba(212, 168, 83, 0.35);
-      color: #f6e1ae;
-      font-size: 0.85rem;
-      padding: 10px 16px;
-      text-align: center;
+    /* Textura sutil de filme (apenas decorativa) */
+    .grain-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      z-index: 2;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
     }
 
-    .demo-banner.active {
-      display: block;
-    }
-
-    .demo-banner strong {
-      color: #ffffff;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
+    /* Cabeçalho minimalista */
+    .site-header {
+      position: fixed;
       top: 0;
-      z-index: 50;
-      background: rgba(12, 12, 14, 0.86);
+      left: 0;
+      right: 0;
+      z-index: 60;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      color: var(--paper);
+      border-bottom: 1px solid rgba(244, 241, 234, 0.1);
+      background: rgba(15, 15, 14, 0.55);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
 
-    .nav {
+    .site-header.scrolled {
+      background: rgba(15, 15, 14, 0.94);
+      border-bottom-color: rgba(244, 241, 234, 0.18);
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
       gap: 16px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
     }
 
-    .brand-mark {
-      width: 38px;
-      height: 38px;
+    /* Detalhe clássico sutil (três listras de poste de barbeiro em miniatura) */
+    .barber-mark {
+      display: inline-flex;
+      width: 12px;
+      height: 24px;
       flex-shrink: 0;
-      border-radius: 10px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(212, 168, 83, 0.4);
-      display: grid;
-      place-items: center;
-      color: var(--gold-light);
+      flex-direction: column;
+      border: 1px solid rgba(244, 241, 234, 0.3);
+      overflow: hidden;
     }
 
-    .brand-text {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
+    .barber-mark span {
+      flex: 1;
+      display: block;
+    }
+
+    .barber-mark span:nth-child(1) { background: var(--accent); }
+    .barber-mark span:nth-child(2) { background: var(--paper); }
+    .barber-mark span:nth-child(3) { background: #1e3a5f; }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -127,777 +157,1129 @@
     .nav-links {
       display: none;
       align-items: center;
-      gap: 24px;
-      font-size: 0.92rem;
-      color: var(--muted);
+      gap: 28px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
-      color: var(--gold-light);
+      color: var(--paper);
     }
 
-    .nav-cta {
+    .header-cta {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--gold);
-      color: #111113;
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 10px 16px;
-      border-radius: 10px;
+      padding: 9px 16px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       white-space: nowrap;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .nav-cta:hover {
-      background: var(--gold-light);
-      transform: translateY(-1px);
+    .header-cta:hover {
+      background: var(--accent);
+      color: var(--paper);
     }
 
-    @media (min-width: 768px) {
-      .nav-links {
-        display: flex;
-      }
-      .brand-text {
-        font-size: 1.15rem;
-      }
+    @media (min-width: 820px) {
+      .nav-links { display: flex; }
+      .header-cta { padding: 10px 20px; }
     }
 
-    /* Hero */
+    /* HERO — pôster full-bleed */
     .hero {
       position: relative;
-      padding: 64px 0 72px;
+      min-height: 92svh;
+      background-color: var(--ink);
+      color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-top: 108px;
       overflow: hidden;
+    }
+
+    /* Fundo arquitetônico + spotlight para ficar marcante mesmo antes da foto */
+    .hero-bg-art {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
       background:
-        radial-gradient(circle at 80% 20%, rgba(212, 168, 83, 0.16), transparent 46%),
-        radial-gradient(circle at 15% 85%, rgba(212, 168, 83, 0.08), transparent 45%),
-        var(--bg);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        radial-gradient(ellipse 75% 60% at 78% 28%, rgba(178, 46, 36, 0.24), transparent 62%),
+        radial-gradient(ellipse 65% 55% at 12% 85%, rgba(244, 241, 234, 0.07), transparent 65%),
+        linear-gradient(145deg, #171614 0%, #0f0f0e 52%, #090908 100%);
     }
 
-    .hero-grid {
-      display: grid;
-      gap: 36px;
+    /* Linhas finas editoriais sutis */
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(244, 241, 234, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 241, 234, 0.035) 1px, transparent 1px);
+      background-size: 96px 96px;
+      mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,0.85) 30%, rgba(0,0,0,0.4) 85%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,0.85) 30%, rgba(0,0,0,0.4) 85%, transparent);
+    }
+
+    .hero-photo-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      opacity: 0.56;
+      filter: contrast(1.06) saturate(0.82);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(to top, rgba(15, 15, 14, 0.96) 0%, rgba(15, 15, 14, 0.58) 46%, rgba(15, 15, 14, 0.52) 100%),
+        linear-gradient(to right, rgba(15, 15, 14, 0.72) 0%, transparent 65%);
+    }
+
+    /* Marca d'água tipográfica sutil */
+    .hero-watermark {
+      position: absolute;
+      right: -2vw;
+      top: 14%;
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(7rem, 25vw, 22rem);
+      line-height: 0.8;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(244, 241, 234, 0.055);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--gutter) 44px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
+      gap: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+      margin-bottom: 22px;
     }
 
-    @media (min-width: 900px) {
-      .hero {
-        padding: 88px 0 96px;
-      }
-      .hero-grid {
-        grid-template-columns: 1.25fr 0.75fr;
-      }
+    .hero-kicker .sep {
+      width: 18px;
+      height: 1px;
+      background: var(--accent);
+      display: inline-block;
     }
 
-    .rating-pill {
+    .live-status {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(212, 168, 83, 0.35);
-      color: var(--gold-light);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      gap: 7px;
+      color: var(--paper);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--open-dot);
+    }
+
+    .live-dot.warn { background: var(--warn-dot); }
+    .live-dot.closed { background: var(--closed-dot); }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(3.4rem, 13.5vw, 8.2rem);
+      line-height: 0.88;
+      letter-spacing: -0.015em;
       margin-bottom: 20px;
     }
 
-    .hero h1 {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(2.1rem, 6vw, 3.6rem);
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      margin-bottom: 16px;
+    .hero-title .line-accent {
+      display: block;
+      color: var(--accent);
+      font-size: clamp(2rem, 6.2vw, 3.6rem);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      margin-top: 8px;
+      color: var(--paper);
+      font-weight: 600;
     }
 
-    .hero h1 span {
-      color: var(--gold);
+    .hero-title .line-accent em {
+      font-style: normal;
+      color: var(--accent);
     }
 
-    .hero p {
-      color: var(--muted);
-      font-size: clamp(1rem, 2.4vw, 1.14rem);
-      max-width: 56ch;
-      margin-bottom: 28px;
+    .hero-bottom-grid {
+      display: grid;
+      gap: 28px;
+      align-items: end;
+      margin-top: 28px;
+    }
+
+    @media (min-width: 820px) {
+      .hero-bottom-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      color: var(--muted-dark);
+      max-width: 44ch;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 26px;
+      align-items: center;
+      gap: 16px;
     }
 
-    .btn {
+    @media (min-width: 820px) {
+      .hero-actions {
+        justify-content: flex-end;
+      }
+    }
+
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      min-height: 48px;
-      padding: 12px 22px;
-      border-radius: 12px;
+      min-height: 54px;
+      padding: 0 28px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
       font-weight: 600;
-      font-size: 0.96rem;
-      cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
 
-    .btn:active {
-      transform: scale(0.98);
+    .btn-primary:hover {
+      background: var(--accent);
+      color: var(--paper);
+      transform: translateY(-2px);
     }
 
-    .btn-wa {
-      background: var(--wa);
-      color: #07190e;
-      font-weight: 700;
+    .btn-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--paper);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.4);
+      transition: border-color 0.2s ease, color 0.2s ease;
     }
 
-    .btn-wa:hover {
-      background: #2ee070;
-      transform: translateY(-1px);
+    .btn-text:hover {
+      color: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
+    /* Faixa de metadados no pé do hero */
+    .hero-strip {
+      position: relative;
+      z-index: 4;
+      border-top: 1px solid var(--ink-line);
+      background: rgba(15, 15, 14, 0.7);
     }
 
-    .btn-outline:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-    }
-
-    .hero-meta {
+    .hero-strip-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 16px var(--gutter);
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .hero-meta-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .status-card {
-      background: linear-gradient(160deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--muted);
-    }
-
-    .status-badge.open {
-      color: var(--green);
-      background: rgba(52, 211, 153, 0.1);
-      border-color: rgba(52, 211, 153, 0.3);
-    }
-
-    .status-badge.open .status-dot {
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
-    }
-
-    .status-badge.lunch {
-      color: var(--amber);
-      background: rgba(251, 191, 36, 0.1);
-      border-color: rgba(251, 191, 36, 0.3);
-    }
-
-    .status-badge.lunch .status-dot {
-      background: var(--amber);
-    }
-
-    .status-badge.closed {
-      color: var(--red);
-      background: rgba(248, 113, 113, 0.1);
-      border-color: rgba(248, 113, 113, 0.3);
-    }
-
-    .status-badge.closed .status-dot {
-      background: var(--red);
-    }
-
-    .status-card h2 {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 1.35rem;
-      margin-bottom: 14px;
-    }
-
-    .quick-info {
-      display: grid;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .quick-row {
-      display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
-      font-size: 0.9rem;
+      align-items: center;
+      gap: 10px 28px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
     }
 
-    .quick-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .quick-row span:first-child {
-      color: var(--muted);
-    }
-
-    .quick-row span:last-child {
+    .hero-strip strong {
+      color: var(--paper);
       font-weight: 600;
-      text-align: right;
+    }
+
+    /* Faixa animada (marquee) */
+    .marquee {
+      background: var(--accent);
+      color: var(--paper);
+      overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      border-bottom: 1px solid rgba(15,15,14,0.2);
+      padding: 12px 0;
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: scrollMarquee 26s linear infinite;
+    }
+
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-right: 28px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .marquee-group span.dot {
+      width: 5px;
+      height: 5px;
+      background: var(--paper);
+      opacity: 0.75;
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+
+    @keyframes scrollMarquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
     }
 
     /* Seções */
     section {
-      padding: 64px 0;
+      padding: clamp(68px, 10vw, 112px) 0;
     }
 
-    .section-alt {
-      background: #101014;
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    .section-paper {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .section-ink {
+      position: relative;
+      background: var(--ink);
+      color: var(--paper);
+      overflow: hidden;
     }
 
     .section-head {
-      max-width: 640px;
-      margin-bottom: 36px;
+      display: grid;
+      gap: 16px;
+      margin-bottom: clamp(36px, 6vw, 58px);
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .section-ink .section-head {
+      border-bottom-color: var(--ink-line);
+    }
+
+    @media (min-width: 820px) {
+      .section-head {
+        grid-template-columns: 1fr auto;
+        align-items: end;
+      }
     }
 
     .eyebrow {
-      display: inline-block;
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .section-head h2 {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      color: var(--accent);
       margin-bottom: 10px;
     }
 
-    .section-head p {
-      color: var(--muted);
-      font-size: 0.98rem;
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(2.4rem, 7vw, 4.4rem);
+      line-height: 0.92;
+      letter-spacing: -0.01em;
     }
 
-    /* Serviços */
-    .services-grid {
+    .section-desc {
+      max-width: 38ch;
+      font-size: 0.95rem;
+      color: var(--muted-light);
+    }
+
+    .section-ink .section-desc {
+      color: var(--muted-dark);
+    }
+
+    /* MENU DE SERVIÇOS — linhas limpas estilo barbearia clássica */
+    .menu-list {
+      border-top: 1px solid var(--paper-line);
+    }
+
+    .menu-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
+      grid-template-columns: 44px 1fr;
+      gap: 6px 18px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--paper-line);
+      align-items: baseline;
+      transition: background 0.2s ease, padding-inline 0.2s ease;
     }
 
-    .service-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+    .menu-row:hover {
+      background: rgba(15, 15, 14, 0.03);
+      padding-inline: 10px;
     }
 
-    .service-card:hover {
-      border-color: rgba(212, 168, 83, 0.5);
-      transform: translateY(-2px);
+    @media (min-width: 720px) {
+      .menu-row {
+        grid-template-columns: 56px 1fr auto;
+        align-items: center;
+        gap: 8px 28px;
+        padding: 28px 0;
+      }
     }
 
-    .service-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
+    .menu-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
     }
 
-    .service-card h3 {
-      font-size: 1.06rem;
-      font-weight: 600;
-    }
-
-    .service-price {
-      font-size: 0.86rem;
+    .menu-info h3 {
+      font-family: var(--font-display);
       font-weight: 700;
-      color: var(--gold-light);
-      background: var(--gold-soft);
-      border: 1px solid rgba(212, 168, 83, 0.28);
-      padding: 4px 10px;
-      border-radius: 8px;
+      text-transform: uppercase;
+      font-size: clamp(1.55rem, 3.6vw, 2.05rem);
+      line-height: 1;
+      letter-spacing: 0.01em;
+      margin-bottom: 5px;
+    }
+
+    .menu-info p {
+      font-size: 0.92rem;
+      color: var(--muted-light);
+      max-width: 56ch;
+    }
+
+    .menu-right {
+      grid-column: 2 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 720px) {
+      .menu-right {
+        grid-column: auto;
+        justify-content: flex-end;
+        margin-top: 0;
+      }
+    }
+
+    .menu-price {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
       white-space: nowrap;
     }
 
-    .service-desc {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .service-link {
+    .menu-cta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: var(--gold-light);
-      font-size: 0.88rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 600;
-      margin-top: auto;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding: 8px 14px;
+      border: 1px solid var(--paper-line);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
     }
 
-    .service-link:hover {
-      text-decoration: underline;
+    .menu-row:hover .menu-cta,
+    .menu-cta:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
     }
 
-    /* Diferenciais / Avaliação */
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
+    .menu-footnote {
+      margin-top: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--muted-light);
+      letter-spacing: 0.02em;
     }
 
-    .trust-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-
-    .trust-number {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 2rem;
-      color: var(--gold-light);
-      line-height: 1.1;
-      margin-bottom: 8px;
-    }
-
-    .trust-card h3 {
-      font-size: 1rem;
-      margin-bottom: 6px;
-    }
-
-    .trust-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* Galeria */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .gallery-item {
+    /* SEÇÃO REPUTAÇÃO + GALERIA EDITORIAL */
+    .reputation-split {
       position: relative;
-      aspect-ratio: 4 / 3;
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background:
-        repeating-linear-gradient(
-          -45deg,
-          #16161b,
-          #16161b 12px,
-          #1a1a21 12px,
-          #1a1a21 24px
-        );
+      z-index: 3;
+      display: grid;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: clamp(56px, 8vw, 84px);
+    }
+
+    @media (min-width: 820px) {
+      .reputation-split {
+        grid-template-columns: auto 1fr;
+        gap: 64px;
+      }
+    }
+
+    .rating-monument {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .rating-big {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(5rem, 16vw, 8.8rem);
+      line-height: 0.8;
+      letter-spacing: -0.02em;
+      color: var(--paper);
+    }
+
+    .rating-scale {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 18px;
-      gap: 10px;
+      gap: 6px;
     }
 
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .stars {
+      color: var(--accent);
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
     }
 
-    .gallery-placeholder-title {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text);
+    .rating-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
     }
 
-    .gallery-placeholder-badge {
-      font-size: 0.74rem;
-      color: var(--gold-light);
-      border: 1px solid rgba(212, 168, 83, 0.35);
-      background: rgba(12, 12, 14, 0.75);
-      padding: 4px 10px;
-      border-radius: 999px;
+    .reputation-copy h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+      line-height: 1.02;
+      margin-bottom: 14px;
     }
 
-    /* Localização e horários */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-    }
-
-    .info-card h3 {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 1.35rem;
-      margin-bottom: 16px;
-    }
-
-    .info-list {
-      display: grid;
-      gap: 14px;
+    .reputation-copy p {
+      color: var(--muted-dark);
+      font-size: 1rem;
+      max-width: 52ch;
       margin-bottom: 22px;
     }
 
-    .info-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 0.95rem;
-    }
-
-    .info-icon {
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
-      border-radius: 10px;
-      background: var(--gold-soft);
-      color: var(--gold-light);
-      display: grid;
-      place-items: center;
-    }
-
-    .info-label {
-      font-size: 0.78rem;
-      color: var(--muted);
+    .inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      color: var(--paper);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--accent);
+      transition: color 0.2s ease;
     }
 
-    .hours-table {
+    .inline-link:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Galeria assimétrica editorial */
+    .gallery-grid {
+      position: relative;
+      z-index: 3;
       display: grid;
-      gap: 10px;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .gallery-grid {
+        grid-template-columns: repeat(12, 1fr);
+        grid-auto-rows: 220px;
+      }
+      .gallery-frame:nth-child(1) { grid-column: span 7; grid-row: span 2; }
+      .gallery-frame:nth-child(2) { grid-column: span 5; grid-row: span 1; }
+      .gallery-frame:nth-child(3) { grid-column: span 5; grid-row: span 1; }
+      .gallery-frame:nth-child(4) { grid-column: span 12; grid-row: span 1; }
+    }
+
+    .gallery-frame {
+      position: relative;
+      min-height: 230px;
+      overflow: hidden;
+      background: #171614;
+      border: 1px solid var(--ink-line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+    }
+
+    .gallery-frame:nth-child(1) {
+      background:
+        radial-gradient(circle at 80% 25%, rgba(178, 46, 36, 0.26), transparent 60%),
+        linear-gradient(155deg, #211e1b 0%, #11100e 100%);
+    }
+
+    .gallery-frame:nth-child(2) {
+      background:
+        radial-gradient(circle at 20% 80%, rgba(244, 241, 234, 0.08), transparent 60%),
+        linear-gradient(135deg, #1a1917 0%, #0d0d0c 100%);
+    }
+
+    .gallery-frame:nth-child(3) {
+      background:
+        radial-gradient(circle at 85% 85%, rgba(178, 46, 36, 0.16), transparent 55%),
+        linear-gradient(160deg, #1d1c19 0%, #0e0e0d 100%);
+    }
+
+    .gallery-frame:nth-child(4) {
+      background:
+        linear-gradient(90deg, rgba(178, 46, 36, 0.14), transparent 45%),
+        linear-gradient(180deg, #181715 0%, #0f0f0e 100%);
+    }
+
+    .gallery-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-frame:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery-frame.has-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(to top, rgba(15, 15, 14, 0.78) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .frame-num {
+      position: relative;
+      z-index: 3;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--muted-dark);
+    }
+
+    .frame-caption {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .frame-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      line-height: 0.95;
+      color: var(--paper);
+    }
+
+    .frame-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Horários e Localização */
+    .contact-grid {
+      display: grid;
+      gap: 48px;
+    }
+
+    @media (min-width: 820px) {
+      .contact-grid {
+        grid-template-columns: 1fr 1.05fr;
+        gap: 72px;
+      }
+    }
+
+    .hours-list {
+      border-top: 1px solid var(--paper-line);
     }
 
     .hour-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      font-size: 0.92rem;
+      gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--paper-line);
+      font-size: 0.95rem;
     }
 
     .hour-row.today {
-      border: 1px solid rgba(212, 168, 83, 0.45);
-      background: var(--gold-soft);
-    }
-
-    .hour-day {
+      padding-left: 12px;
+      border-left: 3px solid var(--accent);
       font-weight: 600;
     }
 
+    .hour-day {
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+
     .hour-time {
-      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--muted-light);
       text-align: right;
     }
 
     .hour-row.today .hour-time {
-      color: var(--gold-light);
+      color: var(--accent);
       font-weight: 600;
     }
 
-    /* Footer */
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      padding-top: 4px;
+    }
+
+    .contact-item {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .contact-value {
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.05;
+    }
+
+    .contact-sub {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      color: var(--muted-light);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 24px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-dark:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 0 24px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* Rodapé */
     footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 28px 0 90px;
-      color: var(--muted);
-      font-size: 0.86rem;
+      background: var(--ink);
+      color: var(--muted-dark);
+      padding: 40px 0 96px;
+      border-top: 1px solid var(--ink-line);
     }
 
     .footer-inner {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    /* Botão flutuante WhatsApp */
+    @media (min-width: 720px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(244, 241, 234, 0.08);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: rgba(244, 241, 234, 0.45);
+    }
+
+    /* Botão flutuante WhatsApp (discreto e firme) */
     .wa-float {
       position: fixed;
       right: 18px;
-      bottom: 18px;
-      z-index: 60;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      z-index: 70;
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: var(--wa);
-      color: #06210f;
-      font-weight: 700;
-      font-size: 0.9rem;
+      background: var(--wa-green);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       padding: 13px 18px;
-      border-radius: 999px;
-      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
-      transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.2s ease;
     }
 
     .wa-float:hover {
-      background: #2ee070;
+      background: var(--wa-green-hover);
       transform: translateY(-2px);
     }
 
-    .note-box {
-      margin-top: 18px;
-      font-size: 0.84rem;
-      color: var(--muted);
+    /* Animação sutil ao rolar */
+    .reveal-init {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal-init.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+      .reveal-init { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
-  <div id="demoBanner" class="demo-banner">
-    <strong>Prévia gratuita personalizada:</strong> dados públicos retirados do Google Maps. Fotos, endereço completo (rua e número) e valores dos serviços serão atualizados com as informações reais após aprovação.
-  </div>
-
-  <header>
-    <div class="container nav">
-      <a href="#inicio" class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="6" cy="6" r="3"></circle>
-            <circle cx="6" cy="18" r="3"></circle>
-            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
-            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
-            <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
-          </svg>
-        </div>
-        <span class="brand-text" id="navBrand">Visual Barbearia</span>
+  <header id="siteHeader" class="site-header">
+    <div class="header-inner">
+      <a href="#inicio" class="brand" aria-label="Início">
+        <span class="barber-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name" id="navBrand">Visual Barbearia</span>
       </a>
 
-      <nav class="nav-links" aria-label="Navegação principal">
+      <nav class="nav-links" aria-label="Navegação">
         <a href="#servicos">Serviços</a>
-        <a href="#avaliacoes">Avaliações</a>
-        <a href="#galeria">Galeria</a>
-        <a href="#contato">Horário e Local</a>
+        <a href="#galeria">Avaliações & Fotos</a>
+        <a href="#contato">Horários</a>
       </nav>
 
-      <a id="navWaBtn" class="nav-cta" href="#" target="_blank" rel="noopener">
-        Agendar
+      <a id="navWaBtn" class="header-cta" href="#" target="_blank" rel="noopener noreferrer">
+        Agendar ↗
       </a>
     </div>
   </header>
 
   <main id="inicio">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="rating-pill" id="ratingPill">
-            <span>★</span>
-            <span id="heroRatingText">4,6 no Google · 55 avaliações</span>
-          </div>
+    <!-- CAPA EDITORIAL -->
+    <section class="hero" style="padding-bottom: 0;">
+      <div class="hero-bg-art" aria-hidden="true"></div>
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div id="heroPhotoWrap" class="hero-photo-wrap" aria-hidden="true"></div>
+      <div class="hero-watermark" aria-hidden="true">VISUAL</div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="grain-layer" aria-hidden="true"></div>
 
-          <h1>
-            <span id="heroTitle">Visual Barbearia</span><br />
-            e Cabeleiros
-          </h1>
+      <div class="hero-content">
+        <div class="hero-kicker">
+          <span id="heroCityKicker">Trizidela do Vale — MA</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span class="live-status">
+            <span id="liveDot" class="live-dot"></span>
+            <span id="liveStatusText">Verificando horário</span>
+          </span>
+        </div>
 
-          <p id="heroSubtitle">
-            Estilo, precisão no corte e atendimento direto pelo WhatsApp em Trizidela do Vale. Garanta seu horário de forma rápida e sem complicação.
+        <h1 class="hero-title">
+          <span id="heroTitleMain">Visual</span>
+          <span class="line-accent">Barbearia <em>&amp;</em> Cabeleiros</span>
+        </h1>
+
+        <div class="hero-bottom-grid">
+          <p id="heroLead" class="hero-lead">
+            Corte bem acabado, atendimento direto no WhatsApp e respeito ao seu horário em Trizidela do Vale.
           </p>
 
           <div class="hero-actions">
-            <a id="heroWaBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <a id="heroWaBtn" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42ZM12.06 21.8h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.76.98 1-3.66-.23-.37a9.85 9.85 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
               </svg>
-              Agendar pelo WhatsApp
+              Marcar horário
             </a>
-            <a class="btn btn-outline" href="#servicos">Ver serviços</a>
-          </div>
-
-          <div class="hero-meta">
-            <span class="hero-meta-item" id="heroCity">Trizidela do Vale - MA</span>
-            <span class="hero-meta-item" id="heroPhoneText">(99) 98139-0251</span>
+            <a class="btn-text" href="#servicos">Ver serviços ↓</a>
           </div>
         </div>
-
-        <aside class="status-card" aria-label="Resumo rápido">
-          <div id="openStatusBadge" class="status-badge">
-            <span class="status-dot"></span>
-            <span id="openStatusText">Verificando horário...</span>
-          </div>
-          <h2>Atendimento</h2>
-          <div class="quick-info">
-            <div class="quick-row">
-              <span>Seg. a Sexta</span>
-              <span>08h–12h · 14h–19h</span>
-            </div>
-            <div class="quick-row">
-              <span>Sábado</span>
-              <span>08h–12h</span>
-            </div>
-            <div class="quick-row">
-              <span>Domingo</span>
-              <span>Fechado</span>
-            </div>
-            <div class="quick-row">
-              <span>WhatsApp</span>
-              <span id="cardPhone">(99) 98139-0251</span>
-            </div>
-          </div>
-          <a id="cardMapsBtn" class="btn btn-outline" style="width: 100%;" href="#" target="_blank" rel="noopener">
-            Abrir no Google Maps
-          </a>
-        </aside>
       </div>
-    </section>
 
-    <section id="servicos">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Serviços</span>
-          <h2>O que você encontra na cadeira</h2>
-          <p>Clique em qualquer serviço abaixo para mandar uma mensagem pronta no WhatsApp e consultar horários disponíveis.</p>
-        </div>
-
-        <div id="servicesGrid" class="services-grid"></div>
-        <p class="note-box">* Lista de serviços ilustrativa para prévia. Os valores e opções podem ser ajustados com a tabela real da barbearia.</p>
-      </div>
-    </section>
-
-    <section id="avaliacoes" class="section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Reputação no Google</span>
-          <h2>Destaque entre os clientes da cidade</h2>
-          <p>Quem conhece volta — e recomenda pela qualidade no acabamento do corte.</p>
-        </div>
-
-        <div class="trust-grid">
-          <article class="trust-card">
-            <div class="trust-number" id="trustRating">4,6/5</div>
-            <h3>Nota média no Google</h3>
-            <p>Avaliação pública conquistada com o atendimento diário em Trizidela do Vale.</p>
-          </article>
-          <article class="trust-card">
-            <div class="trust-number" id="trustCount">55+</div>
-            <h3>Avaliações registradas</h3>
-            <p>Clientes destacam principalmente o resultado e o cuidado na hora do corte.</p>
-          </article>
-          <article class="trust-card">
-            <div class="trust-number">Direto</div>
-            <h3>Contato sem fila</h3>
-            <p>Chame direto no WhatsApp da barbearia para tirar dúvidas ou combinar seu horário.</p>
-          </article>
+      <div class="hero-strip">
+        <div class="hero-strip-inner">
+          <span>Avaliação Google: <strong id="stripRating">4,6 / 5</strong> (<span id="stripCount">55</span> avaliações)</span>
+          <span>Seg–Sex: <strong>08h–12h · 14h–19h</strong></span>
+          <span>Sáb: <strong>08h–12h</strong></span>
+          <span>WhatsApp: <strong id="stripPhone">(99) 98139-0251</strong></span>
         </div>
       </div>
     </section>
 
-    <section id="galeria">
+    <!-- FAIXA CONTÍNUA -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Corte Masculino</span><span class="dot"></span>
+          <span>Barba &amp; Navalha</span><span class="dot"></span>
+          <span>Degradê</span><span class="dot"></span>
+          <span>4,6 ★ no Google</span><span class="dot"></span>
+          <span>Trizidela do Vale — MA</span><span class="dot"></span>
+          <span>Atendimento via WhatsApp</span><span class="dot"></span>
+        </div>
+        <div class="marquee-group">
+          <span>Corte Masculino</span><span class="dot"></span>
+          <span>Barba &amp; Navalha</span><span class="dot"></span>
+          <span>Degradê</span><span class="dot"></span>
+          <span>4,6 ★ no Google</span><span class="dot"></span>
+          <span>Trizidela do Vale — MA</span><span class="dot"></span>
+          <span>Atendimento via WhatsApp</span><span class="dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU DE SERVIÇOS (ESTILO CARDÁPIO CLÁSSICO) -->
+    <section id="servicos" class="section-paper">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Galeria</span>
-          <h2>Espaço e resultados</h2>
-          <p>Espaços reservados para as fotos reais do ambiente, da equipe e dos cortes da Visual Barbearia e Cabeleiros.</p>
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">01 / Serviços</div>
+            <h2 class="section-title">Na cadeira</h2>
+          </div>
+          <p class="section-desc">
+            Escolha o serviço e mande uma mensagem já pronta no WhatsApp para confirmar horário e valor.
+          </p>
         </div>
 
-        <div id="galleryGrid" class="gallery-grid"></div>
+        <div id="menuList" class="menu-list"></div>
+        <p id="menuFootnote" class="menu-footnote">
+          * Valores e combos são confirmados diretamente pelo WhatsApp da barbearia.
+        </p>
       </div>
     </section>
 
-    <section id="contato" class="section-alt">
+    <!-- REPUTAÇÃO REAL + GALERIA EDITORIAL -->
+    <section id="galeria" class="section-ink">
+      <div class="grain-layer" aria-hidden="true"></div>
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Localização & Horários</span>
-          <h2>Venha dar aquele trato no visual</h2>
-          <p>Confira os horários de funcionamento e chame no WhatsApp antes de sair de casa.</p>
+        <div class="reputation-split reveal">
+          <div class="rating-monument">
+            <div id="ratingBig" class="rating-big">4,6</div>
+            <div class="rating-scale">
+              <div class="stars" aria-label="Avaliação 4,6 de 5 estrelas">★★★★★</div>
+              <div class="rating-meta" id="ratingMeta">55 avaliações<br />no Google</div>
+            </div>
+          </div>
+
+          <div class="reputation-copy">
+            <div class="eyebrow">02 / Reputação</div>
+            <h3>Referência no corte em Trizidela do Vale</h3>
+            <p>
+              Nas avaliações públicas do Google Maps, quem passa pela cadeira destaca principalmente o resultado e o cuidado no acabamento do corte.
+            </p>
+            <a id="reviewsMapsBtn" class="inline-link" href="#" target="_blank" rel="noopener noreferrer">
+              Ler avaliações no Google Maps ↗
+            </a>
+          </div>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid reveal"></div>
+      </div>
+    </section>
+
+    <!-- HORÁRIOS E LOCALIZAÇÃO -->
+    <section id="contato" class="section-paper">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">03 / Horários &amp; Contato</div>
+            <h2 class="section-title">Quando chegar</h2>
+          </div>
+          <p class="section-desc">
+            Confira o expediente de hoje e garanta seu horário antes de sair de casa.
+          </p>
         </div>
 
         <div class="contact-grid">
-          <div class="info-card">
-            <h3>Contato e endereço</h3>
-            <div class="info-list">
-              <div class="info-item">
-                <div class="info-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
-                </div>
-                <div>
-                  <div class="info-label">Endereço</div>
-                  <div id="contactAddress">Trizidela do Vale - MA, 65725-000</div>
-                </div>
-              </div>
-
-              <div class="info-item">
-                <div class="info-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                  </svg>
-                </div>
-                <div>
-                  <div class="info-label">Telefone / WhatsApp</div>
-                  <div id="contactPhone">(99) 98139-0251</div>
-                </div>
-              </div>
-            </div>
-
-            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-              <a id="contactWaBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-              <a id="contactMapsBtn" class="btn btn-outline" href="#" target="_blank" rel="noopener">Ver no mapa</a>
-            </div>
+          <div class="reveal">
+            <div id="hoursList" class="hours-list"></div>
           </div>
 
-          <div class="info-card">
-            <h3>Horário de funcionamento</h3>
-            <div id="hoursTable" class="hours-table"></div>
+          <div class="contact-block reveal">
+            <div class="contact-item">
+              <div class="contact-label">Cidade</div>
+              <div id="contactCity" class="contact-value">Trizidela do Vale — MA</div>
+              <div id="contactCep" class="contact-sub">CEP 65725-000 · Consulte o ponto exato no mapa</div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-label">WhatsApp &amp; Telefone</div>
+              <div id="contactPhone" class="contact-value">(99) 98139-0251</div>
+              <div class="contact-sub">Atendimento direto para agendar horários</div>
+            </div>
+
+            <div class="contact-actions">
+              <a id="contactWaBtn" class="btn-dark" href="#" target="_blank" rel="noopener noreferrer">
+                Chamar no WhatsApp ↗
+              </a>
+              <a id="contactMapsBtn" class="btn-outline-dark" href="#" target="_blank" rel="noopener noreferrer">
+                Abrir no mapa
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -905,14 +1287,20 @@
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <div id="footerCopy">© 2026 Visual Barbearia e Cabeleiros · Trizidela do Vale - MA</div>
-      <div>Agendamentos pelo WhatsApp: <strong id="footerPhone">(99) 98139-0251</strong></div>
+    <div class="container">
+      <div class="footer-inner">
+        <div>© <span id="footerYear">2026</span> <strong id="footerName" style="color: var(--paper);">Visual Barbearia e Cabeleiros</strong></div>
+        <div id="footerCity">Trizidela do Vale — MA</div>
+        <div>WhatsApp: <strong id="footerPhone" style="color: var(--paper);">(99) 98139-0251</strong></div>
+      </div>
+      <p id="footerPreviewNote" class="footer-note">
+        Prévia montada com dados públicos do Google Maps. Fotos e tabela de preços são atualizadas após aprovação.
+      </p>
     </div>
   </footer>
 
-  <a id="floatWaBtn" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <a id="floatWaBtn" class="wa-float" href="#" target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42ZM12.06 21.8h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.76.98 1-3.66-.23-.37a9.85 9.85 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
     </svg>
     <span>WhatsApp</span>
@@ -920,79 +1308,87 @@
 
   <script>
     // =========================================================================
-    // CONFIGURAÇÃO DO CLIENTE — edite aqui para adaptar para outra barbearia
+    // DADOS DA BARBEARIA — altere aqui para personalizar em segundos
     // =========================================================================
     const CONFIG = {
-      nome: "Visual Barbearia e Cabeleiros",
+      nomeCompleto: "Visual Barbearia e Cabeleiros",
       nomeCurto: "Visual Barbearia",
-      cidadeEstado: "Trizidela do Vale - MA",
-      endereco: "Trizidela do Vale - MA, 65725-000 (rua exata a confirmar)",
+      tituloPrincipal: "Visual",
+      cidadeEstado: "Trizidela do Vale — MA",
+      cepOuEndereco: "CEP 65725-000 · Consulte o ponto exato no mapa",
       telefoneExibicao: "(99) 98139-0251",
-      whatsappNumero: "5599981390251", // DDI + DDD + número (só dígitos)
+      whatsappNumero: "5599981390251",
       notaGoogle: "4,6",
       totalAvaliacoes: "55",
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Visual+Barbearia+e+Cabeleiros+Trizidela+do+Vale+MA&query_place_id=ChIJu5mn2V8nigcRhY09T0BL_E4",
-      mostrarBannerDemo: true, // Mude para false ao publicar o site final
       mensagemPadraoWa: "Olá! Vim pelo site da Visual Barbearia e Cabeleiros e gostaria de agendar um horário.",
 
+      // Deixe true na prévia e mude para false quando o cliente aprovar o site final
+      mostrarNotaPrevia: true,
+
+      // Coloque "img/hero.jpg" (na mesma pasta) ou um link direto de imagem.
+      // Se não existir imagem ainda, o fundo editorial escuro já aparece pronto.
+      heroImagemUrl: "img/hero.jpg",
+
+      // Se preencher "preco" (ex.: "R$ 35"), aparece alinhado à direita no menu.
+      // Se deixar "", exibe só o botão limpo "Agendar ↗".
       servicos: [
         {
+          numero: "01",
           nome: "Corte Masculino",
-          preco: "Sob consulta",
-          descricao: "Corte social, degradê ou estilo personalizado com acabamento alinhado."
+          descricao: "Social, degradê ou estilo personalizado com acabamento alinhado.",
+          preco: ""
         },
         {
+          numero: "02",
           nome: "Barba Completa",
-          preco: "Sob consulta",
-          descricao: "Modelagem, limpeza e definição para deixar o visual em dia."
+          descricao: "Modelagem, limpeza e definição para renovar o visual.",
+          preco: ""
         },
         {
+          numero: "03",
           nome: "Corte + Barba",
-          preco: "Sob consulta",
-          descricao: "Atendimento completo para renovar cabelo e barba na mesma visita."
+          descricao: "Combo completo para sair com cabelo e barba prontos na mesma visita.",
+          preco: ""
         },
         {
+          numero: "04",
           nome: "Acabamento / Pezinho",
-          preco: "Sob consulta",
-          descricao: "Manutenção rápida para manter o corte sempre alinhado."
+          descricao: "Manutenção rápida para segurar o corte alinhado por mais tempo.",
+          preco: ""
         },
         {
+          numero: "05",
           nome: "Sobrancelha",
-          preco: "Sob consulta",
-          descricao: "Limpeza discreta e natural seguindo o formato do rosto."
-        },
-        {
-          nome: "Corte Infantil",
-          preco: "Sob consulta",
-          descricao: "Atendimento tranquilo e cuidadoso para crianças."
+          descricao: "Limpeza discreta respeitando o desenho natural do rosto.",
+          preco: ""
         }
       ],
 
-      // Enquanto imagemUrl estiver vazio (""), aparece o card elegante de espaço reservado
+      // Crie a pasta "img/" ao lado do index.html e coloque foto-1.jpg ... foto-4.jpg
       galeria: [
-        { titulo: "Fachada da barbearia", imagemUrl: "" },
-        { titulo: "Ambiente interno", imagemUrl: "" },
-        { titulo: "Corte degradê / social", imagemUrl: "" },
-        { titulo: "Finalização e barba", imagemUrl: "" }
+        { numero: "01", titulo: "O Corte", tag: "Precisão", imagemUrl: "img/foto-1.jpg" },
+        { numero: "02", titulo: "Barba & Navalha", tag: "Acabamento", imagemUrl: "img/foto-2.jpg" },
+        { numero: "03", titulo: "Degradê", tag: "Estilo", imagemUrl: "img/foto-3.jpg" },
+        { numero: "04", titulo: "Visual Barbearia", tag: "Trizidela do Vale", imagemUrl: "img/foto-4.jpg" }
       ],
 
-      // Horários exibidos na tabela (chave = dia da semana: 0 dom ... 6 sáb)
       horarios: [
-        { dia: "Segunda-feira", texto: "08h–12h · 14h–19h", dow: 1 },
-        { dia: "Terça-feira", texto: "08h–12h · 14h–19h", dow: 2 },
-        { dia: "Quarta-feira", texto: "08h–12h · 14h–19h", dow: 3 },
-        { dia: "Quinta-feira", texto: "08h–12h · 14h–19h", dow: 4 },
-        { dia: "Sexta-feira", texto: "08h–12h · 14h–19h", dow: 5 },
+        { dia: "Segunda", texto: "08h–12h · 14h–19h", dow: 1 },
+        { dia: "Terça", texto: "08h–12h · 14h–19h", dow: 2 },
+        { dia: "Quarta", texto: "08h–12h · 14h–19h", dow: 3 },
+        { dia: "Quinta", texto: "08h–12h · 14h–19h", dow: 4 },
+        { dia: "Sexta", texto: "08h–12h · 14h–19h", dow: 5 },
         { dia: "Sábado", texto: "08h–12h", dow: 6 },
         { dia: "Domingo", texto: "Fechado", dow: 0 }
       ]
     };
 
-    function criarLinkWhatsApp(mensagem) {
-      return `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(mensagem)}`;
+    function linkWa(texto) {
+      return `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(texto)}`;
     }
 
-    function obterHorarioLocal() {
+    function horaLocal() {
       const partes = new Intl.DateTimeFormat("pt-BR", {
         timeZone: "America/Fortaleza",
         weekday: "short",
@@ -1001,174 +1397,227 @@
         hour12: false
       }).formatToParts(new Date());
 
-      const mapaDias = {
-        dom: 0,
-        seg: 1,
-        ter: 2,
-        qua: 3,
-        qui: 4,
-        sex: 5,
-        "sáb": 6,
-        sab: 6
-      };
-
+      const mapa = { dom: 0, seg: 1, ter: 2, qua: 3, qui: 4, sex: 5, "sáb": 6, sab: 6 };
       const w = (partes.find((p) => p.type === "weekday")?.value || "")
         .toLowerCase()
         .replace(".", "")
         .slice(0, 3);
-      const hora = Number(partes.find((p) => p.type === "hour")?.value || 0) % 24;
-      const minuto = Number(partes.find((p) => p.type === "minute")?.value || 0);
-
-      return { dow: mapaDias[w] ?? new Date().getDay(), minutos: hora * 60 + minuto };
+      const h = Number(partes.find((p) => p.type === "hour")?.value || 0) % 24;
+      const m = Number(partes.find((p) => p.type === "minute")?.value || 0);
+      return { dow: mapa[w] ?? new Date().getDay(), min: h * 60 + m };
     }
 
-    function atualizarStatusAberto(dow, minutos) {
-      const badge = document.getElementById("openStatusBadge");
-      const text = document.getElementById("openStatusText");
-      badge.className = "status-badge";
+    function atualizarStatus(dow, min) {
+      const dot = document.getElementById("liveDot");
+      const label = document.getElementById("liveStatusText");
+      dot.className = "live-dot";
 
       if (dow >= 1 && dow <= 5) {
-        if (minutos >= 8 * 60 && minutos < 12 * 60) {
-          badge.classList.add("open");
-          text.textContent = "Aberto agora · fecha às 12h";
-        } else if (minutos >= 12 * 60 && minutos < 14 * 60) {
-          badge.classList.add("lunch");
-          text.textContent = "Intervalo · reabre às 14h";
-        } else if (minutos >= 14 * 60 && minutos < 19 * 60) {
-          badge.classList.add("open");
-          text.textContent = "Aberto agora · fecha às 19h";
+        if (min >= 480 && min < 720) {
+          label.textContent = "Aberto agora · até 12h";
+        } else if (min >= 720 && min < 840) {
+          dot.classList.add("warn");
+          label.textContent = "Intervalo · volta às 14h";
+        } else if (min >= 840 && min < 1140) {
+          label.textContent = "Aberto agora · até 19h";
+        } else if (min < 480) {
+          dot.classList.add("closed");
+          label.textContent = "Fechado · abre hoje às 8h";
         } else {
-          badge.classList.add("closed");
-          text.textContent = "Fechado agora";
+          dot.classList.add("closed");
+          label.textContent = dow === 5 ? "Fechado · abre sábado às 8h" : "Fechado · abre amanhã às 8h";
         }
       } else if (dow === 6) {
-        if (minutos >= 8 * 60 && minutos < 12 * 60) {
-          badge.classList.add("open");
-          text.textContent = "Aberto agora · fecha às 12h";
+        if (min >= 480 && min < 720) {
+          label.textContent = "Aberto agora · até 12h";
+        } else if (min < 480) {
+          dot.classList.add("closed");
+          label.textContent = "Fechado · abre hoje às 8h";
         } else {
-          badge.classList.add("closed");
-          text.textContent = "Fechado agora";
+          dot.classList.add("closed");
+          label.textContent = "Fechado · abre segunda às 8h";
         }
       } else {
-        badge.classList.add("closed");
-        text.textContent = "Fechado hoje (domingo)";
+        dot.classList.add("closed");
+        label.textContent = "Fechado hoje · abre segunda às 8h";
       }
     }
 
-    function preencherPagina() {
-      document.title = `${CONFIG.nome} | ${CONFIG.cidadeEstado}`;
+    function montarPagina() {
+      document.title = `${CONFIG.nomeCompleto} — ${CONFIG.cidadeEstado}`;
 
-      if (CONFIG.mostrarBannerDemo) {
-        document.getElementById("demoBanner").classList.add("active");
+      // Foto do Hero (carrega silenciosamente; se não existir, mantém a arte editorial)
+      if (CONFIG.heroImagemUrl) {
+        const heroImg = document.createElement("img");
+        heroImg.className = "hero-photo";
+        heroImg.src = CONFIG.heroImagemUrl;
+        heroImg.alt = "";
+        heroImg.loading = "eager";
+        heroImg.onerror = () => heroImg.remove();
+        document.getElementById("heroPhotoWrap").appendChild(heroImg);
       }
 
-      const linkWaPadrao = criarLinkWhatsApp(CONFIG.mensagemPadraoWa);
+      const waPadrao = linkWa(CONFIG.mensagemPadraoWa);
 
       document.getElementById("navBrand").textContent = CONFIG.nomeCurto;
-      document.getElementById("heroTitle").textContent = CONFIG.nomeCurto;
-      document.getElementById("heroRatingText").textContent = `${CONFIG.notaGoogle} no Google · ${CONFIG.totalAvaliacoes} avaliações`;
-      document.getElementById("heroCity").textContent = CONFIG.cidadeEstado;
-      document.getElementById("heroPhoneText").textContent = CONFIG.telefoneExibicao;
-      document.getElementById("cardPhone").textContent = CONFIG.telefoneExibicao;
-      document.getElementById("trustRating").textContent = `${CONFIG.notaGoogle}/5`;
-      document.getElementById("trustCount").textContent = CONFIG.totalAvaliacoes;
-      document.getElementById("contactAddress").textContent = CONFIG.endereco;
+      document.getElementById("heroCityKicker").textContent = CONFIG.cidadeEstado;
+      document.getElementById("heroTitleMain").textContent = CONFIG.tituloPrincipal;
+      document.getElementById("stripRating").textContent = `${CONFIG.notaGoogle} / 5`;
+      document.getElementById("stripCount").textContent = CONFIG.totalAvaliacoes;
+      document.getElementById("stripPhone").textContent = CONFIG.telefoneExibicao;
+      document.getElementById("ratingBig").textContent = CONFIG.notaGoogle;
+      document.getElementById("ratingMeta").textContent = `${CONFIG.totalAvaliacoes} avaliações no Google`;
+      document.getElementById("contactCity").textContent = CONFIG.cidadeEstado;
+      document.getElementById("contactCep").textContent = CONFIG.cepOuEndereco;
       document.getElementById("contactPhone").textContent = CONFIG.telefoneExibicao;
+      document.getElementById("footerYear").textContent = new Date().getFullYear();
+      document.getElementById("footerName").textContent = CONFIG.nomeCompleto;
+      document.getElementById("footerCity").textContent = CONFIG.cidadeEstado;
       document.getElementById("footerPhone").textContent = CONFIG.telefoneExibicao;
-      document.getElementById("footerCopy").textContent = `© ${new Date().getFullYear()} ${CONFIG.nome} · ${CONFIG.cidadeEstado}`;
+
+      if (!CONFIG.mostrarNotaPrevia) {
+        document.getElementById("footerPreviewNote").style.display = "none";
+      }
 
       ["navWaBtn", "heroWaBtn", "contactWaBtn", "floatWaBtn"].forEach((id) => {
-        document.getElementById(id).href = linkWaPadrao;
+        document.getElementById(id).href = waPadrao;
       });
 
-      ["cardMapsBtn", "contactMapsBtn"].forEach((id) => {
+      ["reviewsMapsBtn", "contactMapsBtn"].forEach((id) => {
         document.getElementById(id).href = CONFIG.mapsUrl;
       });
 
-      // Renderiza serviços
-      const servicesGrid = document.getElementById("servicesGrid");
+      // Menu de serviços
+      const menuList = document.getElementById("menuList");
+      let temPreco = false;
+
       CONFIG.servicos.forEach((s) => {
-        const card = document.createElement("article");
-        card.className = "service-card";
+        const row = document.createElement("article");
+        row.className = "menu-row reveal";
 
-        const top = document.createElement("div");
-        top.className = "service-top";
+        const num = document.createElement("div");
+        num.className = "menu-num";
+        num.textContent = s.numero;
 
-        const title = document.createElement("h3");
-        title.textContent = s.nome;
+        const info = document.createElement("div");
+        info.className = "menu-info";
+        const h3 = document.createElement("h3");
+        h3.textContent = s.nome;
+        const p = document.createElement("p");
+        p.textContent = s.descricao;
+        info.append(h3, p);
 
-        const price = document.createElement("span");
-        price.className = "service-price";
-        price.textContent = s.preco;
+        const right = document.createElement("div");
+        right.className = "menu-right";
 
-        top.append(title, price);
+        if (s.preco) {
+          temPreco = true;
+          const price = document.createElement("span");
+          price.className = "menu-price";
+          price.textContent = s.preco;
+          right.appendChild(price);
+        }
 
-        const desc = document.createElement("p");
-        desc.className = "service-desc";
-        desc.textContent = s.descricao;
+        const cta = document.createElement("a");
+        cta.className = "menu-cta";
+        cta.href = linkWa(`Olá! Vi o site da ${CONFIG.nomeCompleto} e gostaria de agendar: ${s.nome}.`);
+        cta.target = "_blank";
+        cta.rel = "noopener noreferrer";
+        cta.textContent = "Agendar ↗";
+        right.appendChild(cta);
 
-        const link = document.createElement("a");
-        link.className = "service-link";
-        link.href = criarLinkWhatsApp(`Olá! Vi o site da ${CONFIG.nome} e gostaria de agendar: ${s.nome}.`);
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "Consultar no WhatsApp →";
-
-        card.append(top, desc, link);
-        servicesGrid.appendChild(card);
+        row.append(num, info, right);
+        menuList.appendChild(row);
       });
 
-      // Renderiza galeria
+      if (temPreco) {
+        document.getElementById("menuFootnote").style.display = "none";
+      }
+
+      // Galeria editorial assimétrica
       const galleryGrid = document.getElementById("galleryGrid");
       CONFIG.galeria.forEach((item) => {
-        const box = document.createElement("div");
-        box.className = "gallery-item";
+        const frame = document.createElement("figure");
+        frame.className = "gallery-frame";
+
+        const num = document.createElement("span");
+        num.className = "frame-num";
+        num.textContent = item.numero;
+
+        const cap = document.createElement("figcaption");
+        cap.className = "frame-caption";
+
+        const title = document.createElement("span");
+        title.className = "frame-title";
+        title.textContent = item.titulo;
+
+        const tag = document.createElement("span");
+        tag.className = "frame-tag";
+        tag.textContent = item.tag;
+
+        cap.append(title, tag);
+        frame.append(num, cap);
 
         if (item.imagemUrl) {
-          box.style.padding = "0";
           const img = document.createElement("img");
           img.src = item.imagemUrl;
           img.alt = item.titulo;
           img.loading = "lazy";
-          box.appendChild(img);
-        } else {
-          const title = document.createElement("div");
-          title.className = "gallery-placeholder-title";
-          title.textContent = item.titulo;
-
-          const badge = document.createElement("div");
-          badge.className = "gallery-placeholder-badge";
-          badge.textContent = "Espaço para foto real";
-
-          box.append(title, badge);
+          img.onload = () => frame.classList.add("has-photo");
+          img.onerror = () => img.remove();
+          frame.appendChild(img);
         }
 
-        galleryGrid.appendChild(box);
+        galleryGrid.appendChild(frame);
       });
 
       // Status e tabela de horários
-      const { dow, minutos } = obterHorarioLocal();
-      atualizarStatusAberto(dow, minutos);
+      const { dow, min } = horaLocal();
+      atualizarStatus(dow, min);
 
-      const hoursTable = document.getElementById("hoursTable");
+      const hoursList = document.getElementById("hoursList");
       CONFIG.horarios.forEach((h) => {
         const row = document.createElement("div");
         row.className = "hour-row" + (h.dow === dow ? " today" : "");
 
         const day = document.createElement("span");
         day.className = "hour-day";
-        day.textContent = h.dow === dow ? `${h.dia} (Hoje)` : h.dia;
+        day.textContent = h.dow === dow ? `${h.dia} · Hoje` : h.dia;
 
         const time = document.createElement("span");
         time.className = "hour-time";
         time.textContent = h.texto;
 
         row.append(day, time);
-        hoursTable.appendChild(row);
+        hoursList.appendChild(row);
       });
+
+      // Header sólido ao rolar
+      const header = document.getElementById("siteHeader");
+      const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 36);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // Reveal suave ao rolar
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const els = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        els.forEach((el) => {
+          el.classList.add("reveal-init");
+          observer.observe(el);
+        });
+      }
     }
 
-    preencherPagina();
+    montarPagina();
   </script>
 </body>
 </html>
