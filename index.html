@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Barbearia e Cabeleiros | Trizidela do Vale - MA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0c0e;
+      --surface: #141418;
+      --surface-2: #1c1c22;
+      --border: #2a2a33;
+      --gold: #d4a853;
+      --gold-light: #ebcb82;
+      --gold-soft: rgba(212, 168, 83, 0.14);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --wa: #25d366;
+      --wa-dark: #1da851;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Banner de demonstração */
+    .demo-banner {
+      display: none;
+      background: linear-gradient(90deg, #2a2110, #3a2d13, #2a2110);
+      border-bottom: 1px solid rgba(212, 168, 83, 0.35);
+      color: #f6e1ae;
+      font-size: 0.85rem;
+      padding: 10px 16px;
+      text-align: center;
+    }
+
+    .demo-banner.active {
+      display: block;
+    }
+
+    .demo-banner strong {
+      color: #ffffff;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(12, 12, 14, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 168, 83, 0.4);
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+    }
+
+    .brand-text {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: #111113;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+      .brand-text {
+        font-size: 1.15rem;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 64px 0 72px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(212, 168, 83, 0.16), transparent 46%),
+        radial-gradient(circle at 15% 85%, rgba(212, 168, 83, 0.08), transparent 45%),
+        var(--bg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding: 88px 0 96px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 168, 83, 0.35);
+      color: var(--gold-light);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.1rem, 6vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(1rem, 2.4vw, 1.14rem);
+      max-width: 56ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #07190e;
+      font-weight: 700;
+    }
+
+    .btn-wa:hover {
+      background: #2ee070;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status-card {
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+
+    .status-badge.open {
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.1);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .status-badge.open .status-dot {
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .status-badge.lunch {
+      color: var(--amber);
+      background: rgba(251, 191, 36, 0.1);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+
+    .status-badge.lunch .status-dot {
+      background: var(--amber);
+    }
+
+    .status-badge.closed {
+      color: var(--red);
+      background: rgba(248, 113, 113, 0.1);
+      border-color: rgba(248, 113, 113, 0.3);
+    }
+
+    .status-badge.closed .status-dot {
+      background: var(--red);
+    }
+
+    .status-card h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+
+    .quick-info {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .quick-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+    }
+
+    .quick-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .quick-row span:first-child {
+      color: var(--muted);
+    }
+
+    .quick-row span:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Seções */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-alt {
+      background: #101014;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Serviços */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .service-card:hover {
+      border-color: rgba(212, 168, 83, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .service-card h3 {
+      font-size: 1.06rem;
+      font-weight: 600;
+    }
+
+    .service-price {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 168, 83, 0.28);
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .service-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: auto;
+    }
+
+    .service-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Diferenciais / Avaliação */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .trust-number {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2rem;
+      color: var(--gold-light);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .trust-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .trust-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Galeria */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          #16161b,
+          #16161b 12px,
+          #1a1a21 12px,
+          #1a1a21 24px
+        );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      gap: 10px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-placeholder-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .gallery-placeholder-badge {
+      font-size: 0.74rem;
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 168, 83, 0.35);
+      background: rgba(12, 12, 14, 0.75);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Localização e horários */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .info-card h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .info-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+    }
+
+    .info-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hours-table {
+      display: grid;
+      gap: 10px;
+    }
+
+    .hour-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.92rem;
+    }
+
+    .hour-row.today {
+      border: 1px solid rgba(212, 168, 83, 0.45);
+      background: var(--gold-soft);
+    }
+
+    .hour-day {
+      font-weight: 600;
+    }
+
+    .hour-time {
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .hour-row.today .hour-time {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 28px 0 90px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Botão flutuante WhatsApp */
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--wa);
+      color: #06210f;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 13px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .wa-float:hover {
+      background: #2ee070;
+      transform: translateY(-2px);
+    }
+
+    .note-box {
+      margin-top: 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div id="demoBanner" class="demo-banner">
+    <strong>Prévia gratuita personalizada:</strong> dados públicos retirados do Google Maps. Fotos, endereço completo (rua e número) e valores dos serviços serão atualizados com as informações reais após aprovação.
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="6" cy="18" r="3"></circle>
+            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+            <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <span class="brand-text" id="navBrand">Visual Barbearia</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato">Horário e Local</a>
+      </nav>
+
+      <a id="navWaBtn" class="nav-cta" href="#" target="_blank" rel="noopener">
+        Agendar
+      </a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="rating-pill" id="ratingPill">
+            <span>★</span>
+            <span id="heroRatingText">4,6 no Google · 55 avaliações</span>
+          </div>
+
+          <h1>
+            <span id="heroTitle">Visual Barbearia</span><br />
+            e Cabeleiros
+          </h1>
+
+          <p id="heroSubtitle">
+            Estilo, precisão no corte e atendimento direto pelo WhatsApp em Trizidela do Vale. Garanta seu horário de forma rápida e sem complicação.
+          </p>
+
+          <div class="hero-actions">
+            <a id="heroWaBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42ZM12.06 21.8h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.76.98 1-3.66-.23-.37a9.85 9.85 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+              Agendar pelo WhatsApp
+            </a>
+            <a class="btn btn-outline" href="#servicos">Ver serviços</a>
+          </div>
+
+          <div class="hero-meta">
+            <span class="hero-meta-item" id="heroCity">Trizidela do Vale - MA</span>
+            <span class="hero-meta-item" id="heroPhoneText">(99) 98139-0251</span>
+          </div>
+        </div>
+
+        <aside class="status-card" aria-label="Resumo rápido">
+          <div id="openStatusBadge" class="status-badge">
+            <span class="status-dot"></span>
+            <span id="openStatusText">Verificando horário...</span>
+          </div>
+          <h2>Atendimento</h2>
+          <div class="quick-info">
+            <div class="quick-row">
+              <span>Seg. a Sexta</span>
+              <span>08h–12h · 14h–19h</span>
+            </div>
+            <div class="quick-row">
+              <span>Sábado</span>
+              <span>08h–12h</span>
+            </div>
+            <div class="quick-row">
+              <span>Domingo</span>
+              <span>Fechado</span>
+            </div>
+            <div class="quick-row">
+              <span>WhatsApp</span>
+              <span id="cardPhone">(99) 98139-0251</span>
+            </div>
+          </div>
+          <a id="cardMapsBtn" class="btn btn-outline" style="width: 100%;" href="#" target="_blank" rel="noopener">
+            Abrir no Google Maps
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Serviços</span>
+          <h2>O que você encontra na cadeira</h2>
+          <p>Clique em qualquer serviço abaixo para mandar uma mensagem pronta no WhatsApp e consultar horários disponíveis.</p>
+        </div>
+
+        <div id="servicesGrid" class="services-grid"></div>
+        <p class="note-box">* Lista de serviços ilustrativa para prévia. Os valores e opções podem ser ajustados com a tabela real da barbearia.</p>
+      </div>
+    </section>
+
+    <section id="avaliacoes" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Reputação no Google</span>
+          <h2>Destaque entre os clientes da cidade</h2>
+          <p>Quem conhece volta — e recomenda pela qualidade no acabamento do corte.</p>
+        </div>
+
+        <div class="trust-grid">
+          <article class="trust-card">
+            <div class="trust-number" id="trustRating">4,6/5</div>
+            <h3>Nota média no Google</h3>
+            <p>Avaliação pública conquistada com o atendimento diário em Trizidela do Vale.</p>
+          </article>
+          <article class="trust-card">
+            <div class="trust-number" id="trustCount">55+</div>
+            <h3>Avaliações registradas</h3>
+            <p>Clientes destacam principalmente o resultado e o cuidado na hora do corte.</p>
+          </article>
+          <article class="trust-card">
+            <div class="trust-number">Direto</div>
+            <h3>Contato sem fila</h3>
+            <p>Chame direto no WhatsApp da barbearia para tirar dúvidas ou combinar seu horário.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Galeria</span>
+          <h2>Espaço e resultados</h2>
+          <p>Espaços reservados para as fotos reais do ambiente, da equipe e dos cortes da Visual Barbearia e Cabeleiros.</p>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section id="contato" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Localização & Horários</span>
+          <h2>Venha dar aquele trato no visual</h2>
+          <p>Confira os horários de funcionamento e chame no WhatsApp antes de sair de casa.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="info-card">
+            <h3>Contato e endereço</h3>
+            <div class="info-list">
+              <div class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <div class="info-label">Endereço</div>
+                  <div id="contactAddress">Trizidela do Vale - MA, 65725-000</div>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="info-label">Telefone / WhatsApp</div>
+                  <div id="contactPhone">(99) 98139-0251</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a id="contactWaBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+              <a id="contactMapsBtn" class="btn btn-outline" href="#" target="_blank" rel="noopener">Ver no mapa</a>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3>Horário de funcionamento</h3>
+            <div id="hoursTable" class="hours-table"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div id="footerCopy">© 2026 Visual Barbearia e Cabeleiros · Trizidela do Vale - MA</div>
+      <div>Agendamentos pelo WhatsApp: <strong id="footerPhone">(99) 98139-0251</strong></div>
+    </div>
+  </footer>
+
+  <a id="floatWaBtn" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42ZM12.06 21.8h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.76.98 1-3.66-.23-.37a9.85 9.85 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO DO CLIENTE — edite aqui para adaptar para outra barbearia
+    // =========================================================================
+    const CONFIG = {
+      nome: "Visual Barbearia e Cabeleiros",
+      nomeCurto: "Visual Barbearia",
+      cidadeEstado: "Trizidela do Vale - MA",
+      endereco: "Trizidela do Vale - MA, 65725-000 (rua exata a confirmar)",
+      telefoneExibicao: "(99) 98139-0251",
+      whatsappNumero: "5599981390251", // DDI + DDD + número (só dígitos)
+      notaGoogle: "4,6",
+      totalAvaliacoes: "55",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Visual+Barbearia+e+Cabeleiros+Trizidela+do+Vale+MA&query_place_id=ChIJu5mn2V8nigcRhY09T0BL_E4",
+      mostrarBannerDemo: true, // Mude para false ao publicar o site final
+      mensagemPadraoWa: "Olá! Vim pelo site da Visual Barbearia e Cabeleiros e gostaria de agendar um horário.",
+
+      servicos: [
+        {
+          nome: "Corte Masculino",
+          preco: "Sob consulta",
+          descricao: "Corte social, degradê ou estilo personalizado com acabamento alinhado."
+        },
+        {
+          nome: "Barba Completa",
+          preco: "Sob consulta",
+          descricao: "Modelagem, limpeza e definição para deixar o visual em dia."
+        },
+        {
+          nome: "Corte + Barba",
+          preco: "Sob consulta",
+          descricao: "Atendimento completo para renovar cabelo e barba na mesma visita."
+        },
+        {
+          nome: "Acabamento / Pezinho",
+          preco: "Sob consulta",
+          descricao: "Manutenção rápida para manter o corte sempre alinhado."
+        },
+        {
+          nome: "Sobrancelha",
+          preco: "Sob consulta",
+          descricao: "Limpeza discreta e natural seguindo o formato do rosto."
+        },
+        {
+          nome: "Corte Infantil",
+          preco: "Sob consulta",
+          descricao: "Atendimento tranquilo e cuidadoso para crianças."
+        }
+      ],
+
+      // Enquanto imagemUrl estiver vazio (""), aparece o card elegante de espaço reservado
+      galeria: [
+        { titulo: "Fachada da barbearia", imagemUrl: "" },
+        { titulo: "Ambiente interno", imagemUrl: "" },
+        { titulo: "Corte degradê / social", imagemUrl: "" },
+        { titulo: "Finalização e barba", imagemUrl: "" }
+      ],
+
+      // Horários exibidos na tabela (chave = dia da semana: 0 dom ... 6 sáb)
+      horarios: [
+        { dia: "Segunda-feira", texto: "08h–12h · 14h–19h", dow: 1 },
+        { dia: "Terça-feira", texto: "08h–12h · 14h–19h", dow: 2 },
+        { dia: "Quarta-feira", texto: "08h–12h · 14h–19h", dow: 3 },
+        { dia: "Quinta-feira", texto: "08h–12h · 14h–19h", dow: 4 },
+        { dia: "Sexta-feira", texto: "08h–12h · 14h–19h", dow: 5 },
+        { dia: "Sábado", texto: "08h–12h", dow: 6 },
+        { dia: "Domingo", texto: "Fechado", dow: 0 }
+      ]
+    };
+
+    function criarLinkWhatsApp(mensagem) {
+      return `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(mensagem)}`;
+    }
+
+    function obterHorarioLocal() {
+      const partes = new Intl.DateTimeFormat("pt-BR", {
+        timeZone: "America/Fortaleza",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(new Date());
+
+      const mapaDias = {
+        dom: 0,
+        seg: 1,
+        ter: 2,
+        qua: 3,
+        qui: 4,
+        sex: 5,
+        "sáb": 6,
+        sab: 6
+      };
+
+      const w = (partes.find((p) => p.type === "weekday")?.value || "")
+        .toLowerCase()
+        .replace(".", "")
+        .slice(0, 3);
+      const hora = Number(partes.find((p) => p.type === "hour")?.value || 0) % 24;
+      const minuto = Number(partes.find((p) => p.type === "minute")?.value || 0);
+
+      return { dow: mapaDias[w] ?? new Date().getDay(), minutos: hora * 60 + minuto };
+    }
+
+    function atualizarStatusAberto(dow, minutos) {
+      const badge = document.getElementById("openStatusBadge");
+      const text = document.getElementById("openStatusText");
+      badge.className = "status-badge";
+
+      if (dow >= 1 && dow <= 5) {
+        if (minutos >= 8 * 60 && minutos < 12 * 60) {
+          badge.classList.add("open");
+          text.textContent = "Aberto agora · fecha às 12h";
+        } else if (minutos >= 12 * 60 && minutos < 14 * 60) {
+          badge.classList.add("lunch");
+          text.textContent = "Intervalo · reabre às 14h";
+        } else if (minutos >= 14 * 60 && minutos < 19 * 60) {
+          badge.classList.add("open");
+          text.textContent = "Aberto agora · fecha às 19h";
+        } else {
+          badge.classList.add("closed");
+          text.textContent = "Fechado agora";
+        }
+      } else if (dow === 6) {
+        if (minutos >= 8 * 60 && minutos < 12 * 60) {
+          badge.classList.add("open");
+          text.textContent = "Aberto agora · fecha às 12h";
+        } else {
+          badge.classList.add("closed");
+          text.textContent = "Fechado agora";
+        }
+      } else {
+        badge.classList.add("closed");
+        text.textContent = "Fechado hoje (domingo)";
+      }
+    }
+
+    function preencherPagina() {
+      document.title = `${CONFIG.nome} | ${CONFIG.cidadeEstado}`;
+
+      if (CONFIG.mostrarBannerDemo) {
+        document.getElementById("demoBanner").classList.add("active");
+      }
+
+      const linkWaPadrao = criarLinkWhatsApp(CONFIG.mensagemPadraoWa);
+
+      document.getElementById("navBrand").textContent = CONFIG.nomeCurto;
+      document.getElementById("heroTitle").textContent = CONFIG.nomeCurto;
+      document.getElementById("heroRatingText").textContent = `${CONFIG.notaGoogle} no Google · ${CONFIG.totalAvaliacoes} avaliações`;
+      document.getElementById("heroCity").textContent = CONFIG.cidadeEstado;
+      document.getElementById("heroPhoneText").textContent = CONFIG.telefoneExibicao;
+      document.getElementById("cardPhone").textContent = CONFIG.telefoneExibicao;
+      document.getElementById("trustRating").textContent = `${CONFIG.notaGoogle}/5`;
+      document.getElementById("trustCount").textContent = CONFIG.totalAvaliacoes;
+      document.getElementById("contactAddress").textContent = CONFIG.endereco;
+      document.getElementById("contactPhone").textContent = CONFIG.telefoneExibicao;
+      document.getElementById("footerPhone").textContent = CONFIG.telefoneExibicao;
+      document.getElementById("footerCopy").textContent = `© ${new Date().getFullYear()} ${CONFIG.nome} · ${CONFIG.cidadeEstado}`;
+
+      ["navWaBtn", "heroWaBtn", "contactWaBtn", "floatWaBtn"].forEach((id) => {
+        document.getElementById(id).href = linkWaPadrao;
+      });
+
+      ["cardMapsBtn", "contactMapsBtn"].forEach((id) => {
+        document.getElementById(id).href = CONFIG.mapsUrl;
+      });
+
+      // Renderiza serviços
+      const servicesGrid = document.getElementById("servicesGrid");
+      CONFIG.servicos.forEach((s) => {
+        const card = document.createElement("article");
+        card.className = "service-card";
+
+        const top = document.createElement("div");
+        top.className = "service-top";
+
+        const title = document.createElement("h3");
+        title.textContent = s.nome;
+
+        const price = document.createElement("span");
+        price.className = "service-price";
+        price.textContent = s.preco;
+
+        top.append(title, price);
+
+        const desc = document.createElement("p");
+        desc.className = "service-desc";
+        desc.textContent = s.descricao;
+
+        const link = document.createElement("a");
+        link.className = "service-link";
+        link.href = criarLinkWhatsApp(`Olá! Vi o site da ${CONFIG.nome} e gostaria de agendar: ${s.nome}.`);
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Consultar no WhatsApp →";
+
+        card.append(top, desc, link);
+        servicesGrid.appendChild(card);
+      });
+
+      // Renderiza galeria
+      const galleryGrid = document.getElementById("galleryGrid");
+      CONFIG.galeria.forEach((item) => {
+        const box = document.createElement("div");
+        box.className = "gallery-item";
+
+        if (item.imagemUrl) {
+          box.style.padding = "0";
+          const img = document.createElement("img");
+          img.src = item.imagemUrl;
+          img.alt = item.titulo;
+          img.loading = "lazy";
+          box.appendChild(img);
+        } else {
+          const title = document.createElement("div");
+          title.className = "gallery-placeholder-title";
+          title.textContent = item.titulo;
+
+          const badge = document.createElement("div");
+          badge.className = "gallery-placeholder-badge";
+          badge.textContent = "Espaço para foto real";
+
+          box.append(title, badge);
+        }
+
+        galleryGrid.appendChild(box);
+      });
+
+      // Status e tabela de horários
+      const { dow, minutos } = obterHorarioLocal();
+      atualizarStatusAberto(dow, minutos);
+
+      const hoursTable = document.getElementById("hoursTable");
+      CONFIG.horarios.forEach((h) => {
+        const row = document.createElement("div");
+        row.className = "hour-row" + (h.dow === dow ? " today" : "");
+
+        const day = document.createElement("span");
+        day.className = "hour-day";
+        day.textContent = h.dow === dow ? `${h.dia} (Hoje)` : h.dia;
+
+        const time = document.createElement("span");
+        time.className = "hour-time";
+        time.textContent = h.texto;
+
+        row.append(day, time);
+        hoursTable.appendChild(row);
+      });
+    }
+
+    preencherPagina();
+  </script>
+</body>
+</html>
